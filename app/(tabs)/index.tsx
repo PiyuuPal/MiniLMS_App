@@ -6,6 +6,8 @@ import {
     ActivityIndicator,
     Text,
     Alert,
+    TextInput,
+    TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -13,7 +15,6 @@ import { Course } from '../../types';
 import { coursesApi } from '../../services/api/courses.api';
 import { CourseCard } from '../../components/CourseCard';
 import { OfflineBanner } from '../../components/OfflineBanner';
-import { Input } from '../../components/Input';
 import { useBookmarks } from '../../hooks/useBookmarks';
 
 export default function CoursesScreen() {
@@ -99,18 +100,28 @@ export default function CoursesScreen() {
 
     const keyExtractor = useCallback((item: Course) => `course-${item.id}`, []);
 
+    const handleClearSearch = () => {
+        setSearchQuery('');
+    };
+
     const ListHeaderComponent = () => (
-        <View className="mb-4" >
-            <View className="flex-row items-center bg-gray-100 rounded-lg px-4 py-3" style={{ marginTop: -10 }}>
-                <Ionicons name="search" size={25} color="#6B7280" style={{ marginTop: 10 }} />
-                <Input
-                    placeholder="Search courses..."
+        <View className="px-4 py-4 bg-white border-b border-gray-100">
+            <View className="flex-row items-center bg-gray-50 rounded-xl px-4 py-3 border border-gray-100">
+                <Ionicons name="search" size={20} color="#9CA3AF" />
+                <TextInput
+                    placeholder="Search courses, instructors..."
                     value={searchQuery}
                     onChangeText={setSearchQuery}
-                    className="flex-1 ml-2 bg-transparent border-0 p-0"
-                    containerClassName="mb-0"
-
+                    className="flex-1 ml-3 text-base text-gray-900 font-medium"
+                    placeholderTextColor="#9CA3AF"
+                    autoCapitalize="none"
+                    returnKeyType="search"
                 />
+                {searchQuery.length > 0 && (
+                    <TouchableOpacity onPress={handleClearSearch} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                        <Ionicons name="close-circle" size={20} color="#9CA3AF" />
+                    </TouchableOpacity>
+                )}
             </View>
         </View>
     );

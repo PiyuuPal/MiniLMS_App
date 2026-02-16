@@ -13,10 +13,10 @@ export default function RootLayout() {
         <GluestackUIProvider config={config}>
             <AuthProvider>
                 <Stack screenOptions={{ headerShown: false }}>
-                    <Stack.Screen name="(tabs)" />
+                    <Stack.Screen name="(tabs)" options={{ title: '' }} />
                     <Stack.Screen name="(auth)" />
-                    <Stack.Screen name="course/[id]" options={{ presentation: 'card', headerShown: true, title: 'Course Details' }} />
-                    <Stack.Screen name="webview/[courseId]" options={{ presentation: 'card', headerShown: true, title: 'Course Content' }} />
+                    <Stack.Screen name="course/[id]" options={{ presentation: 'card', headerShown: true, title: 'Course Details', headerBackTitle: '' }} />
+                    <Stack.Screen name="webview/[courseId]" options={{ presentation: 'card', headerShown: true, title: 'Course Content', headerBackTitle: '' }} />
                 </Stack>
                 <StatusBar style="auto" />
                 <Toast />

@@ -1,3 +1,3 @@
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
-{ platform:iOS Simulator, arch:arm64, id:803FF538-400F-405C-BAE6-3AB0963C4D5E, OS:26.1, name:iPhone 17 Pro }
-{ platform:iOS Simulator, arch:x86_64, id:803FF538-400F-405C-BAE6-3AB0963C4D5E, OS:26.1, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:arm64, id:F0814865-1BBE-41B7-8E01-8D8098E0DE2D, OS:15.5, name:iPhone SE (3rd generation) }
+{ platform:iOS Simulator, arch:x86_64, id:F0814865-1BBE-41B7-8E01-8D8098E0DE2D, OS:15.5, name:iPhone SE (3rd generation) }
